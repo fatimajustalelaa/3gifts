@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>gift</title>
+<meta name="description" content="from nabo3a">
+
+<meta property="og:title" content="from nabo3a">
+<meta property="og:description" content="for u!">
+<meta property="og:type" content="website">
+
+<style>
+
+/* =========================
+   الإعدادات العامة
+========================= */
+
+*{
+    box-sizing:border-box;
+    font-family:Cairo,sans-serif;
+}
+
+html{
+    min-height:100%;
+    overflow-y:scroll;
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    padding:0;
+    width:100%;
+    min-height:100vh;
+
+    overflow-x:hidden;
+    overflow-y:visible;
+
+    background-image:
+        linear-gradient(#F5EFE355,#F5EFE355),
+        url("back.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    background-repeat:repeat;
+}
+
+h1{
+    color:#8E2630 !important;
+    font-size:45px;
+    margin-bottom:25px;
+    -webkit-text-stroke:1px #FFF9F0;
+    text-shadow:none !important;
+}
+
+/* =========================
+   الصفحة الرئيسية
+========================= */
+
+.container{
+    text-align:center;
+    width:100%;
+
+    /* هذا الجزء يسمح للصفحة بالتمرير */
+    min-height:140vh;
+
+    padding:35px 15px 45vh;
+}
+
+#mainCharacter{
+    width:180px;
+    margin-bottom:10px;
+    animation:floatCharacter 2s ease-in-out infinite;
+}
+
+#characterText{
+    background:#FFF8EF;
+    color:#6A4E3A;
+    padding:10px 20px;
+    border-radius:25px;
+    font-size:18px;
+    display:inline-block;
+    margin-bottom:90px;
+}
+
+.subtitle{
+    color:#8E2630;
+    font-size:20px;
+}
+
+.counter{
+    background:#FFF9F0;
+    display:inline-block;
+    padding:10px 25px;
+    border-radius:30px;
+    color:#8E2630;
+    margin:20px;
+}
+
+/* =========================
+   الهدايا
+========================= */
+
+.gifts{
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+
+.gift{
+    width:150px;
+    height:150px;
+    position:relative;
+    cursor:pointer;
+    transition:.5s;
+}
+
+.gift:hover{
+    transform:scale(1.1);
+}
+
+.box{
+    width:100%;
+    position:absolute;
+    left:0;
+    bottom:-9px;
+    transition:.7s;
+}
+
+.lid{
+    width:100%;
+    position:absolute;
+    left:0;
+    top:0;
+    transition:.7s;
+    z-index:2;
+}
+
+.gift .lid{
+    width:113%;
+    left:-5.5%;
+    top:5px;
+}
+
+.gift.open .lid{
+    transform:translateY(-80px) rotate(-20deg);
+}
+
+.gift.open .box{
+    transform:translateY(20px);
+}
+
+.lock{
+    position:absolute;
+    font-size:40px;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* =========================
+   الأزرار والنوافذ
+========================= */
+
+button{
+    background:#8E2630;
+    color:white;
+    border:0;
+    padding:12px 30px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+#popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0008;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:#FFF9F0;
+    padding:30px;
+    border-radius:30px;
+    width:400px;
+    text-align:center;
+}
+
+.card img{
+    max-width:90%;
+    max-height:250px;
+}
+
+/* =========================
+   صفحة الهدية
+========================= */
+
+#giftPage{
+    display:none;
+
+    /* لم نعد نستخدم fixed أو absolute */
+    position:relative;
+
+    width:100%;
+    min-height:100vh;
+    height:auto;
+
+    background:#F6EBDD;
+
+    justify-content:flex-start;
+    align-items:center;
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:40px 15px 60px;
+
+    /* التمرير أصبح من الصفحة نفسها */
+    overflow:visible;
+
+    z-index:10;
+}
+
+#giftImg{
+    width:180px;
+    height:180px;
+    object-fit:contain;
+    margin:10px;
+}
+
+.character{
+    position:absolute;
+    bottom:20px;
+    left:40px;
+    width:220px;
+}
+
+#giftText{
+    background:#fff8ef;
+    padding:15px 25px;
+    border-radius:25px;
+    font-size:20px;
+    color:#6A4E3A;
+    max-width:350px;
+}
+
+#giftText::before{
+    content:"❣️";
+    font-size:30px;
+    display:block;
+    margin-bottom:10px;
+}
+
+#giftPage > p{
+    font-size:25px;
+    color:#6A4E3A;
+    margin:30px;
+    padding:30px 0;
+}
+
+#giftText::after,
+#characterText::after{
+    content:"|";
+    animation:blink .7s infinite;
+}
+
+/* =========================
+   الألبوم
+========================= */
+
+#album{
+    text-align:center;
+    width:100%;
+    max-width:700px;
+    margin:auto;
+}
+
+#album h2{
+    font-size:32px;
+    color:#8E2630;
+    margin:10px 0;
+}
+
+#albumIntro{
+    font-size:18px;
+    padding:10px 20px;
+    margin:10px auto 20px;
+    color:#6A4E3A;
+}
+
+.book{
+    width:520px;
+    max-width:100%;
+    min-height:600px;
+    height:auto;
+
+    background:#FFF9F0;
+    border-radius:20px;
+    padding:20px;
+
+    box-shadow:0 15px 35px #0003;
+
+    position:relative;
+    perspective:1000px;
+    margin:auto;
+}
+
+.book img{
+    width:100%;
+    height:auto;
+    min-height:480px;
+
+    object-fit:cover;
+    border-radius:15px;
+
+    transition:.8s;
+    transform-origin:left;
+}
+
+.book.flip img{
+    transform:rotateY(-180deg);
+}
+
+.book p{
+    font-size:15px;
+    color:#6A4E3A;
+
+    height:auto;
+    min-height:40px;
+
+    overflow:visible;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:10px 0 0;
+}
+
+/* =========================
+   نافذة الهدية المقفلة
+========================= */
+
+#lockedCard{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0005;
+    justify-content:center;
+    align-items:center;
+    z-index:20;
+}
+
+.lock-box{
+    background:#FFF8EF;
+    width:350px;
+    max-width:85%;
+    padding:30px;
+    border-radius:30px;
+    text-align:center;
+    color:#6A4E3A;
+    box-shadow:0 15px 40px #0003;
+    animation:pop .4s;
+}
+
+.lock-icon{
+    font-size:50px;
+}
+
+.lock-box h2{
+    font-size:30px;
+}
+
+.lock-box p{
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* =========================
+   الحركات
+========================= */
+
+@keyframes floatCharacter{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.characterPop{
+    animation:popCharacter .4s;
+}
+
+@keyframes popCharacter{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15) rotate(5deg);}
+    100%{transform:scale(1);}
+}
+
+@keyframes blink{
+    50%{opacity:0;}
+}
+
+.talking{
+    animation:talk .15s infinite alternate;
+}
+
+@keyframes talk{
+    from{transform:translateY(0);}
+    to{transform:translateY(-3px);}
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* =========================
+   بداية عيد الميلاد
+========================= */
+
+#birthdayStart{
+    position:fixed;
+    inset:0;
+
+    background-image:
+        linear-gradient(#F5EFE355,#F5EFE355),
+        url("back.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    z-index:100;
+    padding:20px;
+}
+
+#birthdayStart h1{
+    color:#8E2630;
+    font-size:42px;
+    -webkit-text-stroke:1px #FFF9F0;
+    margin-bottom:20px;
+}
+
+#birthdayAnswer{
+    background:#FFF9F0;
+    color:#8E2630;
+    padding:15px 30px;
+    border-radius:25px;
+    font-size:28px;
+    margin-bottom:25px;
+    animation:answerPop .6s;
+}
+
+#blowText{
+    color:#8E2630;
+    font-size:25px;
+    margin:10px;
+}
+
+#cake{
+    width:280px;
+    max-width:70vw;
+    animation:cakeFloat 2s ease-in-out infinite;
+}
+
+#blowBtn{
+    background:#8E2630;
+    color:#FFF9F0;
+    border:0;
+    padding:13px 35px;
+    border-radius:30px;
+    font-size:20px;
+    cursor:pointer;
+    margin-top:20px;
+    transition:.2s;
+}
+
+#blowBtn:hover{
+    transform:scale(1.08);
+}
+
+/* =========================
+   الاحتفال
+========================= */
+
+#celebration{
+    display:none;
+    position:fixed;
+    inset:0;
+
+    background-image:
+        linear-gradient(#F5EFE355,#F5EFE355),
+        url("back.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    z-index:110;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    text-align:center;
+    overflow:hidden;
+}
+
+#celebration h1{
+    color:#8E2630;
+    font-size:50px;
+    animation:celebratePop .7s infinite alternate;
+}
+
+#celebration p{
+    color:#8E2630;
+    font-size:25px;
+    background:#FFF9F0;
+    padding:10px 25px;
+    border-radius:25px;
+}
+
+.jumpCharacter{
+    width:150px;
+    margin:10px;
+    animation:jump .5s infinite alternate;
+}
+
+.jumpCharacter:nth-of-type(2){
+    animation-delay:.15s;
+}
+
+.jumpCharacter:nth-of-type(3){
+    animation-delay:.3s;
+}
+
+.confetti{
+    position:absolute;
+    font-size:45px;
+    animation:fall 2s linear infinite;
+}
+
+.confetti:nth-child(1){left:10%;}
+.confetti:nth-child(2){
+    left:35%;
+    animation-delay:.4s;
+}
+.confetti:nth-child(3){
+    left:70%;
+    animation-delay:.8s;
+}
+.confetti:nth-child(4){
+    left:90%;
+    animation-delay:.2s;
+}
+
+@keyframes answerPop{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes cakeFloat{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+@keyframes jump{
+    from{transform:translateY(0) rotate(-5deg);}
+    to{transform:translateY(-45px) rotate(5deg);}
+}
+
+@keyframes celebratePop{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+@keyframes fall{
+    0%{
+        top:-10%;
+        transform:rotate(0deg);
+    }
+    100%{
+        top:110%;
+        transform:rotate(360deg);
+    }
+}
+
+#birthdayStart {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* =========================
+   الهاتف
+========================= */
+
+@media(max-width:600px){
+
+    h1{
+        font-size:32px;
+        margin-top:10px;
+    }
+
+    .container{
+        padding:20px 10px 45vh;
+        min-height:140vh;
+    }
+
+    .subtitle{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    .counter{
+        font-size:16px;
+        padding:8px 20px;
+        margin:15px;
+    }
+
+    .gifts{
+        gap:15px;
+        padding:10px;
+    }
+
+    .gift{
+        width:95px;
+        height:95px;
+    }
+
+    .lock{
+        font-size:25px;
+    }
+
+    .card{
+        width:85%;
+        padding:20px;
+    }
+
+    .card img{
+        max-height:200px;
+    }
+
+    button{
+        font-size:16px;
+        padding:10px 25px;
+    }
+
+    #giftPage{
+        padding:40px 12px 50px;
+    }
+
+    #album{
+        width:100%;
+        padding:0 5px;
+    }
+
+    .book{
+        width:90vw;
+        max-width:480px;
+        min-height:520px;
+        padding:15px;
+    }
+
+    .book img{
+        height:365px;
+        min-height:365px;
+    }
+
+    .book p{
+        font-size:20px;
+        height:auto;
+        min-height:40px;
+        overflow:visible;
+        margin:10px 0;
+    }
+
+    #albumIntro{
+        font-size:16px;
+        margin:10px auto 15px;
+    }
+
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- بداية عيد الميلاد -->
+
+<div id="birthdayStart">
+
+    <h1>عيد ميلاد منو اليوم؟</h1>
+
+    <div id="birthdayAnswer">
+        اييييييي انتتتتت ❤️‍🩹
+        <br><br><br>
+        انفخ الشمعه
+    </div>
+
+    <img id="cake" src="cake.png">
+
+    <button id="blowBtn">
+        نفختت
+    </button>
+
+</div>
+
+<!-- الاحتفال -->
+
+<div id="celebration">
+
+    <div class="confetti">🎉</div>
+    <div class="confetti">🎊</div>
+    <div class="confetti">🎉</div>
+    <div class="confetti">🎉</div>
+
+    <img src="ww.png" class="jumpCharacter">
+
+    <p>
+        كـــــل عــــام وانت بالف خير ❤️‍🩹
+    </p>
+
+</div>
+
+<!-- الصفحة الرئيسية -->
+
+<div class="container">
+
+    <h1>🎂 Happy Birthday 🎂</h1>
+
+    <img id="mainCharacter" src="n1.png">
+
+    <p id="characterText">افتحهم</p>
+
+    <div class="gifts">
+
+        <div class="gift" data-id="1">
+            <img class="box" src="gift1.png">
+            <img class="lid" src="gift2.png">
+        </div>
+
+        <div class="gift" data-id="2">
+            <img class="box" src="gift1.png">
+            <img class="lid" src="gift2.png">
+        </div>
+
+        <div class="gift locked" data-id="3">
+            <img class="box" src="gift1.png">
+            <img class="lid" src="gift2.png">
+            <div class="lock"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- صفحة الهدية -->
+
+<div id="giftPage">
+
+    <img id="giftImg">
+
+    <p id="giftText"></p>
+
+    <button id="giftBackBtn" onclick="backToGifts()">
+        نكمل فتح الهدايا
+    </button>
+
+    <div id="album" style="display:none;">
+
+        <h2>البوم لاجمل لحظاتنا ❤️‍🩹</h2>
+
+        <div class="book">
+
+            <img id="albumImg" src="al.png">
+
+            <p id="albumText">بلا بلا بلااا</p>
+
+        </div>
+
+        <button onclick="nextPage()">→</button>
+
+        <button onclick="backToGifts()">نرجع</button>
+
+    </div>
+
+</div>
+
+<!-- نافذة القفل -->
+
+<div id="lockedCard">
+
+    <div class="lock-box">
+
+        <div class="lock-icon">🔒</div>
+
+        <h2>وييييييتتتت</h2>
+
+        <p>
+            كمل باقي الهدايا ✨
+            <br>
+            هاي اخر شي افتحها 🤫
+        </p>
+
+        <button onclick="closeLockCard()">
+            نكمل فتح الهدايا
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   الأصوات
+========================= */
+
+let backgroundMusic = new Audio("234.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.15;
+
+let celebrationSound = new Audio("su.mp3");
+celebrationSound.volume = 0.7;
+
+let clickSound = new Audio("click.mp3");
+
+let typingSound = new Audio("typing.mp3");
+typingSound.volume = 0.25;
+
+let openSound = new Audio("open.mp3");
+
+/* =========================
+   المتغيرات
+========================= */
+
+let gifts = document.querySelectorAll(".gift");
+
+let opened = [];
+
+let giftImg = document.getElementById("giftImg");
+let giftText = document.getElementById("giftText");
+
+let character = document.getElementById("mainCharacter");
+let characterText = document.getElementById("characterText");
+
+let giftPage = document.getElementById("giftPage");
+
+let messages = {
+
+    1:"هنا اكتب معايدتك طويله قصيره ايي شي ايشي حرفيا",
+
+    2:" ",
+
+    3:"بوسه وحضن"
+
+};
+
+let reactions = {
+
+    1:"n.png",
+    2:"nh.png",
+    3:"no.png"
+
+};
+
+let characterTalk = {
+
+    0:"يلا فتحي الهدايه",
+
+    1:"ممممووااححح",
+
+    2:"i hope u like it",
+
+    3:"احلى هديه مو ؟😌✨"
+
+};
+
+/* =========================
+   الألبوم
+========================= */
+
+let albumPage = 1;
+
+let albumPhotos = [
+    "al.png",
+    "al.png",
+    "al.png"
+];
+
+let albumWords = [
+    " ",
+    "بلااااههه بببلللااااه",
+    "وهيج و مدري شنو"
+];
+
+function nextPage(){
+
+    let book = document.querySelector(".book");
+
+    book.classList.add("flip");
+
+    setTimeout(()=>{
+
+        albumPage++;
+
+        if(albumPage > albumPhotos.length){
+            albumPage = 1;
+        }
+
+        document.getElementById("albumImg").src =
+            albumPhotos[albumPage-1];
+
+        document.getElementById("albumText").innerHTML =
+            albumWords[albumPage-1];
+
+        book.classList.remove("flip");
+
+    },400);
+
+}
+
+/* =========================
+   صوت النقر
+========================= */
+
+document.querySelectorAll("button").forEach(btn=>{
+
+    btn.addEventListener("click",()=>{
+
+        clickSound.currentTime = 0;
+        clickSound.play();
+
+    });
+
+});
+
+/* =========================
+   الكتابة التدريجية
+========================= */
+
+function typeText(element,text,speed=40){
+
+    element.innerHTML = "";
+
+    character.classList.add("talking");
+
+    let i = 0;
+
+    let typing = setInterval(()=>{
+
+        typingSound.currentTime = 0;
+        typingSound.play();
+
+        element.innerHTML = text.substring(0,i);
+
+        i++;
+
+        if(i >= text.length){
+
+            clearInterval(typing);
+
+            character.classList.remove("talking");
+
+        }
+
+    },speed);
+
+}
+
+/* =========================
+   فتح الهدايا
+========================= */
+
+gifts.forEach(gift=>{
+
+    gift.onclick = function(){
+
+        openSound.currentTime = 0;
+        openSound.play();
+
+        let id = this.dataset.id;
+
+        character.classList.remove("characterPop");
+
+        void character.offsetWidth;
+
+        character.classList.add("characterPop");
+
+        document.getElementById("album").style.display = "none";
+
+        if(id == "2" && opened.length < 2){
+
+            document.getElementById("lockedCard").style.display = "flex";
+
+            return;
+
+        }
+
+        if(!opened.includes(id)){
+            opened.push(id);
+        }
+
+        this.classList.add("open");
+
+        setTimeout(()=>{
+
+            if(id == 2){
+
+                giftImg.style.display = "none";
+                giftText.style.display = "none";
+
+                document.getElementById("album").style.display = "block";
+
+                document.getElementById("giftBackBtn").style.display = "none";
+
+            }
+
+            else{
+
+                document.getElementById("giftBackBtn").style.display = "block";
+
+                document.getElementById("album").style.display = "none";
+
+                if(id == 3){
+
+                    giftImg.style.display = "block";
+
+                    giftImg.src = "gift3-item.png";
+
+                    giftImg.style.width = "250px";
+                    giftImg.style.height = "250px";
+
+                    giftText.style.display = "block";
+
+                    typeText(giftText,messages[id]);
+
+                }
+
+                else{
+
+                    giftImg.style.display = "block";
+
+                    giftImg.src = "gift"+id+"-item.png";
+
+                    if(id == 1){
+
+                        giftImg.style.display = "none";
+
+                        giftText.style.display = "block";
+
+                        typeText(giftText,messages[id]);
+
+                        document.getElementById("giftBackBtn").innerHTML =
+                            "نكمل فتح الهدايا";
+
+                    }
+
+                    else if(id == 4 || id == 5){
+
+                        giftImg.style.width = "250px";
+                        giftImg.style.height = "250px";
+
+                    }
+
+                    else{
+
+                        giftImg.style.width = "180px";
+                        giftImg.style.height = "180px";
+
+                    }
+
+                    typeText(giftText,messages[id]);
+
+                }
+
+                if(id == 2){
+
+                    document.getElementById("giftBackBtn").innerHTML =
+                        "نرجع ....";
+
+                }
+
+                else{
+
+                    document.getElementById("giftBackBtn").innerHTML =
+                        "نكمل فتح الهدايا";
+
+                }
+
+            }
+
+            document.querySelector(".container").style.display = "none";
+
+            giftPage.style.display = "flex";
+
+            /* نرجع لبداية صفحة الهدية */
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+
+        },700);
+
+    };
+
+});
+
+/* =========================
+   الرجوع للهدايا
+========================= */
+
+function backToGifts(){
+
+    giftPage.style.display = "none";
+
+    document.querySelector(".container").style.display = "block";
+
+    document.getElementById("album").style.display = "none";
+
+    giftImg.style.display = "block";
+
+    giftText.style.display = "block";
+
+    document.getElementById("giftBackBtn").style.display = "block";
+
+    document.querySelectorAll(".gift").forEach(gift=>{
+
+        if(opened.includes(gift.dataset.id)){
+
+            gift.classList.add("open");
+
+        }
+
+    });
+
+    if(opened.length == 2){
+
+        character.src = "ww.png";
+
+        typeText(characterText,"هسا الهديه الأخيرة ✨");
+
+    }
+
+    else{
+
+        let lastGift = opened[opened.length-1];
+
+        character.src = reactions[lastGift];
+
+        typeText(characterText,characterTalk[lastGift]);
+
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+/* =========================
+   إغلاق القفل
+========================= */
+
+function closeGift(){
+
+    popup.style.display = "none";
+
+}
+
+function closeLockCard(){
+
+    document.getElementById("lockedCard").style.display = "none";
+
+}
+
+/* =========================
+   عيد الميلاد والاحتفال
+========================= */
+
+const birthdayStart = document.getElementById("birthdayStart");
+
+const celebration = document.getElementById("celebration");
+
+const blowBtn = document.getElementById("blowBtn");
+
+blowBtn.addEventListener("click",()=>{
+
+    backgroundMusic.play();
+
+    clickSound.currentTime = 0;
+    clickSound.play();
+
+    celebrationSound.currentTime = 0;
+    celebrationSound.play();
+
+    birthdayStart.style.display = "none";
+
+    celebration.style.display = "flex";
+
+    setTimeout(()=>{
+
+        celebration.style.display = "none";
+
+        document.querySelector(".container").style.display = "block";
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    },4000);
+
+});
+
+</script>
+
+</body>
+</html>
